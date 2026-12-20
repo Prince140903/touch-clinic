@@ -1,1 +1,12 @@
-{"routes": [{"path": "/", "title": "Home"}, {"path": "/about", "title": "About Us"}, {"path": "/contact", "title": "Contact"}, {"path": "/faq", "title": "FAQs"}, {"path": "/admin", "title": "Admin"}, {"path": "/category/:category", "title": "Category"}, {"path": "/services/:category/:slug", "title": "Service"}, {"path": "/privacy", "title": "Privacy & Disclaimer"}]}
+{
+  "routes": [
+    { "path": "/", "title": "Home" },
+    { "path": "/about", "title": "About Us" },
+    { "path": "/contact", "title": "Contact" },
+    { "path": "/faq", "title": "FAQs" },
+    { "path": "/admin", "title": "Admin" },
+    { "path": "/category/:category", "title": "Category" },
+    { "path": "/services/:category/:slug", "title": "Service" },
+    { "path": "/privacy", "title": "Privacy & Disclaimer" }
+  ]
+}
