@@ -1,1 +1,126 @@
-{"services":[{"id":"laser-facelift","name":"Laser Facelift","slug":"laser-facelift","category":"skin","subcategory":"anti-aging","template":"editorial","status":"published","active":true,"shortIntro":"A considered approach to refreshed, natural-looking skin.","description":"Laser Facelift is part of our skin and anti-aging care pathway. Your doctor will assess your concerns and recommend an appropriate plan.","sections":[{"title":"Who it helps","body":"For people exploring skin renewal and a more rested appearance, following a clinical consultation."},{"title":"What to expect","body":"Your consultation includes an assessment, an explanation of benefits, risks and alternatives, and a cost estimate."}],"image":"https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=85","alt":"Skin consultation and anti-aging care","seoTitle":"Laser Facelift | The Touch Clinic","seoDescription":"Explore Laser Facelift consultations at The Touch Clinic in Thripunithura."},{"id":"skin-peels","name":"Skin Peels","slug":"skin-peels","category":"skin","subcategory":"anti-aging","template":"clinical","status":"published","active":true,"shortIntro":"Customised skin peel consultations for your concerns.","description":"Skin Peels are selected following an assessment of your skin and goals.","sections":[{"title":"How we help","body":"We discuss your concerns and help you understand suitable options during your consultation."}],"image":"https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1200&q=85","alt":"Skin care treatment","seoTitle":"Skin Peels | The Touch Clinic","seoDescription":"Customised skin peel consultations at The Touch Clinic."},{"id":"hair-regrowth","name":"Hair Regrowth (HAIRestart®)","slug":"hair-regrowth-hairestart","category":"hair","subcategory":"hair-scalp","template":"editorial","status":"published","active":true,"shortIntro":"A specialist-led route to understanding hair and scalp concerns.","description":"Hair and scalp care begins with a considered assessment and a conversation about your needs.","sections":[{"title":"Who it helps","body":"For people seeking a clearer understanding of hair and scalp concerns."}],"image":"https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=85","alt":"Hair restoration consultation","seoTitle":"Hair Regrowth | The Touch Clinic","seoDescription":"Specialist-led hair and scalp consultations at The Touch Clinic."},{"id":"microblading","name":"Microblading","slug":"microblading","category":"beauty","subcategory":"spmu","template":"gallery","status":"published","active":true,"shortIntro":"Precision brow artistry with a considered, natural finish.","description":"Microblading is part of our Beauty (SPMU) offering. Discuss your desired result and suitability with our team.","sections":[{"title":"Good to know","body":"A consultation is the starting point. We will explain the process, aftercare and suitability before proceeding."}],"image":"https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1200&q=85","alt":"Precision brow artistry","seoTitle":"Microblading | The Touch Clinic","seoDescription":"Explore Microblading at The Touch Clinic."}]}
+{
+  "services": [
+    {
+      "id": "laser-facelift",
+      "name": "Laser Facelift",
+      "slug": "laser-facelift",
+      "category": "skin",
+      "subcategory": "anti-aging",
+      "template": "editorial",
+      "status": "published",
+      "active": true,
+      "shortIntro": "A considered approach to refreshed, natural-looking skin.",
+      "description": "Laser Facelift is part of our skin and anti-aging care pathway. Your doctor will assess your concerns and recommend an appropriate plan.",
+      "sections": [
+        {
+          "title": "Who it helps",
+          "body": "For people exploring skin renewal and a more rested appearance, following a clinical consultation."
+        },
+        {
+          "title": "What to expect",
+          "body": "Your consultation includes an assessment, an explanation of benefits, risks and alternatives, and a cost estimate."
+        }
+      ],
+      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=85",
+      "alt": "Skin consultation and anti-aging care",
+      "seoTitle": "Laser Facelift | The Touch Clinic",
+      "seoDescription": "Explore Laser Facelift consultations at The Touch Clinic in Thripunithura."
+    },
+    {
+      "id": "skin-peels",
+      "name": "Skin Peels",
+      "slug": "skin-peels",
+      "category": "skin",
+      "subcategory": "anti-aging",
+      "template": "clinical",
+      "status": "published",
+      "active": true,
+      "shortIntro": "Customised skin peel consultations for your concerns.",
+      "description": "Skin Peels are selected following an assessment of your skin and goals.",
+      "sections": [
+        {
+          "title": "How we help",
+          "body": "We discuss your concerns and help you understand suitable options during your consultation."
+        }
+      ],
+      "image": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1200&q=85",
+      "alt": "Skin care treatment",
+      "seoTitle": "Skin Peels | The Touch Clinic",
+      "seoDescription": "Customised skin peel consultations at The Touch Clinic."
+    },
+    {
+      "id": "hair-regrowth",
+      "name": "Hair Regrowth (HAIRestart®)",
+      "slug": "hair-regrowth-hairestart",
+      "category": "hair",
+      "subcategory": "hair-scalp",
+      "template": "editorial",
+      "status": "published",
+      "active": true,
+      "shortIntro": "A specialist-led route to understanding hair and scalp concerns.",
+      "description": "Hair and scalp care begins with a considered assessment and a conversation about your needs.",
+      "sections": [
+        {
+          "title": "Who it helps",
+          "body": "For people seeking a clearer understanding of hair and scalp concerns."
+        }
+      ],
+      "image": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=85",
+      "alt": "Hair restoration consultation",
+      "seoTitle": "Hair Regrowth | The Touch Clinic",
+      "seoDescription": "Specialist-led hair and scalp consultations at The Touch Clinic."
+    },
+    {
+      "id": "microblading",
+      "name": "Microblading",
+      "slug": "microblading",
+      "category": "beauty",
+      "subcategory": "spmu",
+      "template": "gallery",
+      "status": "published",
+      "active": true,
+      "shortIntro": "Precision brow artistry with a considered, natural finish.",
+      "description": "Microblading is part of our Beauty (SPMU) offering. Discuss your desired result and suitability with our team.",
+      "sections": [
+        {
+          "title": "Good to know",
+          "body": "A consultation is the starting point. We will explain the process, aftercare and suitability before proceeding."
+        }
+      ],
+      "image": "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1200&q=85",
+      "alt": "Precision brow artistry",
+      "seoTitle": "Microblading | The Touch Clinic",
+      "seoDescription": "Explore Microblading at The Touch Clinic."
+    },
+    {
+      "id": "dasdsad",
+      "name": "asdasd",
+      "slug": "dasdsad",
+      "category": "dental",
+      "subcategory": "anti-aging",
+      "template": "split",
+      "status": "published",
+      "active": true,
+      "shortIntro": "dasdasda",
+      "description": "dasdasdasdasd",
+      "sections": [
+        {
+          "title": "Who it helps",
+          "body": "asdddddddddd"
+        },
+        {
+          "title": "What to expect",
+          "body": "sdadasd"
+        },
+        {
+          "title": "qweqweqweq",
+          "body": "asdasdasdasd"
+        }
+      ],
+      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=85",
+      "alt": "asdasdasdasd",
+      "seoTitle": "sadasdasd",
+      "seoDescription": "asdasdaaaaaaaaaaad"
+    }
+  ]
+}
