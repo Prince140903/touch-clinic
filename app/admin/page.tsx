@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { readServices, readDrafts, readSite, type Service } from '../../lib';
+import { readServices, readDrafts, readSite, readDoctors, type Service, type Doctor } from '../../lib';
 import { ServiceTemplateRenderer } from '../components/ServiceTemplates';
 
 const TEMPLATES = [
@@ -22,9 +22,9 @@ const NAV_ITEMS: { id: NavTab; label: string; badge?: string }[] = [
   { id: 'overview', label: 'Dashboard' },
   { id: 'services', label: 'All Services' },
   { id: 'add-service', label: '+ Add Service' },
-  { id: 'home', label: 'Home Page', badge: 'Soon' },
-  { id: 'doctors', label: 'Doctors', badge: 'Soon' },
-  { id: 'site-info', label: 'Site Info', badge: 'Soon' },
+  { id: 'doctors', label: 'Doctors' },
+  { id: 'home', label: 'Home Page' },
+  { id: 'site-info', label: 'Site Info' },
 ];
 
 export default function Admin() {
@@ -37,6 +37,20 @@ export default function Admin() {
   const [services, setServices] = useState<Service[]>(
     initialDrafts.length > 0 ? initialDrafts : initialPublished
   );
+  const [doctors, setDoctors] = useState<Doctor[]>(readDoctors());
+  const [editingDoctorId, setEditingDoctorId] = useState<string | null>(null);
+  const [doctorForm, setDoctorForm] = useState<Omit<Doctor, 'id'>>({
+    name: '',
+    department: 'Dermatology',
+    qualifications: '',
+    role: '',
+    bio: '',
+    registrationNumber: '',
+    council: '',
+    image: '',
+    active: true,
+  });
+  const [siteForm, setSiteForm] = useState(site);
   const [message, setMessage] = useState('');
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -223,6 +237,123 @@ export default function Admin() {
     );
     setServices(nextServices);
     await persistDrafts(nextServices, true);
+  }
+
+  async function saveDoctorsList(nextDoctors: Doctor[], successMsg = 'Doctors updated') {
+    setSaving(true);
+    setMessage('');
+    try {
+      const res = await fetch('/api/admin/doctors', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ doctors: nextDoctors }),
+      });
+      const data = await res.json();
+      setMessage(res.ok ? successMsg : data.error || 'Failed to save doctors');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleDoctorSubmit() {
+    if (!doctorForm.name.trim()) {
+      setMessage('Please enter the doctor name.');
+      return;
+    }
+    const id =
+      editingDoctorId ||
+      doctorForm.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '');
+
+    const entry: Doctor = { ...doctorForm, id, name: doctorForm.name.trim() };
+    const nextDoctors = editingDoctorId
+      ? doctors.map((d) => (d.id === editingDoctorId ? entry : d))
+      : [...doctors, entry];
+
+    setDoctors(nextDoctors);
+    await saveDoctorsList(
+      nextDoctors,
+      editingDoctorId ? 'Doctor updated.' : 'Doctor added.'
+    );
+    setEditingDoctorId(null);
+    setDoctorForm({
+      name: '',
+      department: 'Dermatology',
+      qualifications: '',
+      role: '',
+      bio: '',
+      registrationNumber: '',
+      council: '',
+      image: '',
+      active: true,
+    });
+  }
+
+  function startEditDoctor(d: Doctor) {
+    setEditingDoctorId(d.id);
+    setDoctorForm({
+      name: d.name,
+      department: d.department,
+      qualifications: d.qualifications,
+      role: d.role,
+      bio: d.bio,
+      registrationNumber: d.registrationNumber || '',
+      council: d.council || '',
+      image: d.image || '',
+      active: d.active,
+    });
+    setMessage('');
+  }
+
+  async function toggleDoctorActive(id: string) {
+    const nextDoctors = doctors.map((d) =>
+      d.id === id ? { ...d, active: !d.active } : d
+    );
+    setDoctors(nextDoctors);
+    await saveDoctorsList(nextDoctors, 'Doctor status updated.');
+  }
+
+  async function deleteDoctor(id: string) {
+    const nextDoctors = doctors.filter((d) => d.id !== id);
+    setDoctors(nextDoctors);
+    await saveDoctorsList(nextDoctors, 'Doctor removed.');
+  }
+
+  async function handleDoctorPhotoUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    setMessage('');
+    try {
+      const url = await uploadImageFile(file);
+      if (url) {
+        setDoctorForm((prev) => ({ ...prev, image: url }));
+        setMessage('Doctor photo uploaded.');
+      }
+    } finally {
+      setUploading(false);
+      e.target.value = '';
+    }
+  }
+
+  async function saveSiteInfo() {
+    setSaving(true);
+    setMessage('');
+    try {
+      const res = await fetch('/api/admin/site', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ site: siteForm }),
+      });
+      const data = await res.json();
+      setMessage(res.ok ? 'Site information saved.' : data.error || 'Failed to save site info');
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
@@ -703,18 +834,362 @@ export default function Admin() {
             </section>
           )}
 
-          {(activeTab === 'home' || activeTab === 'doctors' || activeTab === 'site-info') && (
-            <section className="bg-white border border-line p-8 max-w-[720px]">
-              <span className="text-[0.7rem] uppercase tracking-[2px] text-gold font-bold">
-                Coming Soon
-              </span>
-              <h1 className="text-[2rem] text-brown mt-2">
-                {NAV_ITEMS.find((n) => n.id === activeTab)?.label} Management
-              </h1>
-              <p className="text-muted text-[0.9rem] mt-2">
-                This CMS section is ready to be connected to your dynamic{' '}
-                {NAV_ITEMS.find((n) => n.id === activeTab)?.label.toLowerCase()} data.
+          {activeTab === 'doctors' && (
+            <section className="grid grid-cols-[1fr_1.1fr] max-[1050px]:grid-cols-1 gap-6 items-start">
+              <div>
+                <h1 className="text-[2rem] text-brown">
+                  {editingDoctorId ? 'Edit Doctor' : 'Add Doctor'}
+                </h1>
+                <p className="text-muted text-[0.84rem] mb-3">
+                  Manage specialists shown on the Our Doctors page.
+                </p>
+                <div className="bg-white border border-line p-5 grid gap-3">
+                  <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                    Doctor Name *
+                    <input
+                      className="border border-line p-2.5 bg-white font-normal text-ink"
+                      placeholder="e.g. Dr. Ligi Raju"
+                      value={doctorForm.name}
+                      onChange={(e) => setDoctorForm({ ...doctorForm, name: e.target.value })}
+                    />
+                  </label>
+                  <div className="grid grid-cols-2 max-sm:grid-cols-1 gap-3">
+                    <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                      Department
+                      <select
+                        className="border border-line p-2.5 bg-white font-normal text-ink"
+                        value={doctorForm.department}
+                        onChange={(e) => setDoctorForm({ ...doctorForm, department: e.target.value })}
+                      >
+                        <option value="Dermatology">Dermatology</option>
+                        <option value="Dental">Dental</option>
+                        <option value="Women's Health">Women&apos;s Health</option>
+                        <option value="ENT & Sleep">ENT &amp; Sleep</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </label>
+                    <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                      Role / Specialty
+                      <input
+                        className="border border-line p-2.5 bg-white font-normal text-ink"
+                        placeholder="e.g. Consultant Dermatologist"
+                        value={doctorForm.role}
+                        onChange={(e) => setDoctorForm({ ...doctorForm, role: e.target.value })}
+                      />
+                    </label>
+                  </div>
+                  <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                    Qualifications
+                    <input
+                      className="border border-line p-2.5 bg-white font-normal text-ink"
+                      placeholder="e.g. MBBS, MDS, MRCOG"
+                      value={doctorForm.qualifications}
+                      onChange={(e) =>
+                        setDoctorForm({ ...doctorForm, qualifications: e.target.value })
+                      }
+                    />
+                  </label>
+                  <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                    Bio / Experience
+                    <textarea
+                      rows={3}
+                      className="border border-line p-2.5 bg-white font-normal text-ink"
+                      value={doctorForm.bio}
+                      onChange={(e) => setDoctorForm({ ...doctorForm, bio: e.target.value })}
+                    />
+                  </label>
+                  <div className="grid grid-cols-2 max-sm:grid-cols-1 gap-3">
+                    <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                      Registration No.
+                      <input
+                        className="border border-line p-2.5 bg-white font-normal text-ink"
+                        value={doctorForm.registrationNumber || ''}
+                        onChange={(e) =>
+                          setDoctorForm({ ...doctorForm, registrationNumber: e.target.value })
+                        }
+                      />
+                    </label>
+                    <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                      Registering Council
+                      <input
+                        className="border border-line p-2.5 bg-white font-normal text-ink"
+                        value={doctorForm.council || ''}
+                        onChange={(e) => setDoctorForm({ ...doctorForm, council: e.target.value })}
+                      />
+                    </label>
+                  </div>
+                  <div className="grid gap-1.5">
+                    <span className="text-[0.76rem] font-bold text-brown">
+                      Doctor Photo (Max 2 MB · JPG/PNG/WebP)
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      disabled={uploading}
+                      onChange={handleDoctorPhotoUpload}
+                      className="text-[0.76rem] file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-sand file:text-brown file:font-semibold cursor-pointer"
+                    />
+                    {doctorForm.image && (
+                      <img
+                        src={doctorForm.image}
+                        alt="Doctor preview"
+                        className="w-20 h-20 object-cover border border-line mt-1"
+                      />
+                    )}
+                  </div>
+                  <label className="flex items-center gap-2 text-[0.8rem] font-bold text-brown cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={doctorForm.active}
+                      onChange={(e) => setDoctorForm({ ...doctorForm, active: e.target.checked })}
+                      className="w-4 h-4 accent-gold"
+                    />
+                    Active
+                  </label>
+                  <div className="flex gap-2 flex-wrap mt-2">
+                    <button
+                      type="button"
+                      disabled={saving}
+                      onClick={handleDoctorSubmit}
+                      className="px-[18px] py-[11px] rounded-[4px] text-[0.8rem] font-semibold bg-gold text-white disabled:opacity-50"
+                    >
+                      {editingDoctorId ? 'Update Doctor' : 'Add Doctor'}
+                    </button>
+                    {editingDoctorId && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingDoctorId(null);
+                          setDoctorForm({
+                            name: '',
+                            department: 'Dermatology',
+                            qualifications: '',
+                            role: '',
+                            bio: '',
+                            registrationNumber: '',
+                            council: '',
+                            image: '',
+                            active: true,
+                          });
+                        }}
+                        className="px-[16px] py-[11px] rounded-[4px] text-[0.8rem] font-semibold bg-sand text-brown"
+                      >
+                        Cancel
+                      </button>
+                    )}
+                  </div>
+                  {message && <p className="text-[0.82rem] text-brown font-medium">{message}</p>}
+                </div>
+              </div>
+
+              <div>
+                <h2 className="text-[1.8rem] text-brown mb-3">Doctors ({doctors.length})</h2>
+                <div className="bg-white border border-line overflow-x-auto">
+                  <table className="w-full border-collapse">
+                    <thead>
+                      <tr className="bg-cream">
+                        <th className="p-3 border-b border-line text-left text-[0.76rem] text-brown">
+                          Doctor
+                        </th>
+                        <th className="p-3 border-b border-line text-left text-[0.76rem] text-brown">
+                          Department
+                        </th>
+                        <th className="p-3 border-b border-line text-left text-[0.76rem] text-brown">
+                          Actions
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {doctors.map((d) => (
+                        <tr key={d.id} className="hover:bg-cream/50">
+                          <td className="p-3 border-b border-line text-[0.8rem]">
+                            <div className="font-semibold text-brown">{d.name}</div>
+                            <div className="text-[0.72rem] text-muted">{d.qualifications}</div>
+                          </td>
+                          <td className="p-3 border-b border-line text-[0.78rem] text-muted">
+                            {d.department}
+                          </td>
+                          <td className="p-3 border-b border-line text-[0.74rem]">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <button
+                                type="button"
+                                onClick={() => toggleDoctorActive(d.id)}
+                                className={`px-2 py-0.5 rounded font-semibold ${
+                                  d.active ? 'bg-sand text-brown' : 'bg-gray-100 text-muted'
+                                }`}
+                              >
+                                {d.active ? 'Active' : 'Inactive'}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => startEditDoctor(d)}
+                                className="text-gold font-semibold hover:underline"
+                              >
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => deleteDoctor(d.id)}
+                                className="text-muted hover:text-brown"
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {activeTab === 'home' && (
+            <section className="max-w-[760px]">
+              <h1 className="text-[2.2rem] text-brown">Home Page Content</h1>
+              <p className="text-muted text-[0.86rem] mb-4">
+                Update clinic branding, tagline, and header hours.
               </p>
+              <div className="bg-white border border-line p-6 grid gap-3.5">
+                <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                  Business Name
+                  <input
+                    className="border border-line p-2.5 bg-white font-normal text-ink"
+                    value={siteForm.businessName}
+                    onChange={(e) => setSiteForm({ ...siteForm, businessName: e.target.value })}
+                  />
+                </label>
+                <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                  Tagline
+                  <input
+                    className="border border-line p-2.5 bg-white font-normal text-ink"
+                    value={siteForm.tagline}
+                    onChange={(e) => setSiteForm({ ...siteForm, tagline: e.target.value })}
+                  />
+                </label>
+                <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                  Location Strip
+                  <input
+                    className="border border-line p-2.5 bg-white font-normal text-ink"
+                    value={siteForm.location}
+                    onChange={(e) => setSiteForm({ ...siteForm, location: e.target.value })}
+                  />
+                </label>
+                <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                  Clinic Hours
+                  <input
+                    className="border border-line p-2.5 bg-white font-normal text-ink"
+                    value={siteForm.hours}
+                    onChange={(e) => setSiteForm({ ...siteForm, hours: e.target.value })}
+                  />
+                </label>
+                <div className="mt-2">
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={saveSiteInfo}
+                    className="px-[20px] py-[12px] rounded-[4px] text-[0.8rem] font-semibold bg-gold text-white disabled:opacity-50"
+                  >
+                    Save Home Content
+                  </button>
+                </div>
+                {message && <p className="text-[0.82rem] text-brown font-medium">{message}</p>}
+              </div>
+            </section>
+          )}
+
+          {activeTab === 'site-info' && (
+            <section className="max-w-[760px]">
+              <h1 className="text-[2.2rem] text-brown">Site Info &amp; Notices</h1>
+              <p className="text-muted text-[0.86rem] mb-4">
+                Update contact numbers, address, registration, and standard compliance notices.
+              </p>
+              <div className="bg-white border border-line p-6 grid gap-3.5">
+                <div className="grid grid-cols-3 max-sm:grid-cols-1 gap-3">
+                  <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                    Primary Phone
+                    <input
+                      className="border border-line p-2.5 bg-white font-normal text-ink"
+                      value={siteForm.phone}
+                      onChange={(e) => setSiteForm({ ...siteForm, phone: e.target.value })}
+                    />
+                  </label>
+                  <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                    Secondary Phone
+                    <input
+                      className="border border-line p-2.5 bg-white font-normal text-ink"
+                      value={siteForm.phone2}
+                      onChange={(e) => setSiteForm({ ...siteForm, phone2: e.target.value })}
+                    />
+                  </label>
+                  <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                    WhatsApp Number
+                    <input
+                      className="border border-line p-2.5 bg-white font-normal text-ink"
+                      value={siteForm.whatsapp}
+                      onChange={(e) => setSiteForm({ ...siteForm, whatsapp: e.target.value })}
+                    />
+                  </label>
+                </div>
+                <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                  Clinic Address
+                  <textarea
+                    rows={2}
+                    className="border border-line p-2.5 bg-white font-normal text-ink"
+                    value={siteForm.address}
+                    onChange={(e) => setSiteForm({ ...siteForm, address: e.target.value })}
+                  />
+                </label>
+                <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                  Clinical Establishment Registration No.
+                  <input
+                    className="border border-line p-2.5 bg-white font-normal text-ink"
+                    value={siteForm.registration}
+                    onChange={(e) => setSiteForm({ ...siteForm, registration: e.target.value })}
+                  />
+                </label>
+                <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                  Standard Treatment Notice
+                  <textarea
+                    rows={3}
+                    className="border border-line p-2.5 bg-white font-normal text-ink"
+                    value={siteForm.treatmentNotice}
+                    onChange={(e) =>
+                      setSiteForm({ ...siteForm, treatmentNotice: e.target.value })
+                    }
+                  />
+                </label>
+                <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                  Footer Notice
+                  <textarea
+                    rows={2}
+                    className="border border-line p-2.5 bg-white font-normal text-ink"
+                    value={siteForm.footerNotice}
+                    onChange={(e) => setSiteForm({ ...siteForm, footerNotice: e.target.value })}
+                  />
+                </label>
+                <label className="text-[0.76rem] font-bold text-brown grid gap-1">
+                  Form Consent Line
+                  <textarea
+                    rows={2}
+                    className="border border-line p-2.5 bg-white font-normal text-ink"
+                    value={siteForm.consent}
+                    onChange={(e) => setSiteForm({ ...siteForm, consent: e.target.value })}
+                  />
+                </label>
+                <div className="mt-2">
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={saveSiteInfo}
+                    className="px-[20px] py-[12px] rounded-[4px] text-[0.8rem] font-semibold bg-gold text-white disabled:opacity-50"
+                  >
+                    Save Site Info
+                  </button>
+                </div>
+                {message && <p className="text-[0.82rem] text-brown font-medium">{message}</p>}
+              </div>
             </section>
           )}
         </main>

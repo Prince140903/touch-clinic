@@ -1,0 +1,112 @@
+{
+  "doctors": [
+    {
+      "id": "dr-ligi-raju",
+      "name": "Dr. Ligi Raju",
+      "department": "Dermatology",
+      "qualifications": "MBBS, PG Diploma in Dermatology, Venereology and Leprology",
+      "role": "Consultant Dermatologist and Cosmetologist",
+      "bio": "Consultant dermatologist and cosmetologist.",
+      "registrationNumber": "",
+      "council": "",
+      "image": "",
+      "active": true
+    },
+    {
+      "id": "dr-rose-mary-jos",
+      "name": "Dr. Rose Mary Jos",
+      "department": "Dental",
+      "qualifications": "Chief Dental Surgeon",
+      "role": "Lasers and Cosmetic Dentistry",
+      "bio": "Chief Dental Surgeon. Lasers and cosmetic dentistry. 10+ years of international experience. Speaks several languages, including Arabic.",
+      "registrationNumber": "",
+      "council": "",
+      "image": "",
+      "active": true
+    },
+    {
+      "id": "dr-faiz-ansari",
+      "name": "Dr. Faiz Ansari",
+      "department": "Dental",
+      "qualifications": "BDS, MDS, FICOI (USA)",
+      "role": "Prosthodontist and Implantologist",
+      "bio": "12+ years in implants, crowns, bridges, veneers and smile design.",
+      "registrationNumber": "",
+      "council": "",
+      "image": "",
+      "active": true
+    },
+    {
+      "id": "dr-neethu-mathew",
+      "name": "Dr. Neethu Mathew",
+      "department": "Dental",
+      "qualifications": "MDS",
+      "role": "Orthodontist & Invisalign-certified Aligner Provider",
+      "bio": "Orthodontist and Invisalign-certified aligner provider. 10+ years of experience.",
+      "registrationNumber": "",
+      "council": "",
+      "image": "",
+      "active": true
+    },
+    {
+      "id": "dr-shyama-haridas",
+      "name": "Dr. Shyama Haridas",
+      "department": "Dental",
+      "qualifications": "BDS, MDS (Periodontology)",
+      "role": "Gum Specialist",
+      "bio": "Gum specialist, trained in lasers.",
+      "registrationNumber": "",
+      "council": "",
+      "image": "",
+      "active": true
+    },
+    {
+      "id": "dr-ameera-ismail",
+      "name": "Dr. Ameera Ismail",
+      "department": "Dental",
+      "qualifications": "MDS, Pediatric Dentistry",
+      "role": "Pediatric Dentist",
+      "bio": "Dentist for infants, children, teenagers and children with special needs.",
+      "registrationNumber": "",
+      "council": "",
+      "image": "",
+      "active": true
+    },
+    {
+      "id": "dr-razdan-t-r",
+      "name": "Dr. Razdan T. R",
+      "department": "Dental",
+      "qualifications": "BDS, MDS in Conservative Dentistry and Endodontics",
+      "role": "Conservative Dentistry & Endodontics",
+      "bio": "Specialist in conservative dentistry and endodontics.",
+      "registrationNumber": "",
+      "council": "",
+      "image": "",
+      "active": true
+    },
+    {
+      "id": "dr-anita-mani",
+      "name": "Dr. Anita Mani",
+      "department": "Women's Health",
+      "qualifications": "MRCOG (London)",
+      "role": "Infertility Specialist, Cosmetic Gynaecologist & Laparoscopic Surgeon",
+      "bio": "25+ years of experience, trained in the UK.",
+      "registrationNumber": "",
+      "council": "",
+      "image": "",
+      "active": true
+    },
+    {
+      "id": "dr-raju-kgs",
+      "name": "Dr. Raju K.G.S",
+      "department": "ENT & Sleep",
+      "qualifications": "MBBS, MS, DLO, Dip NB",
+      "role": "ENT and Sleep Clinic Specialist",
+      "bio": "ENT and sleep clinic, snoring and sleep apnea.",
+      "registrationNumber": "",
+      "council": "",
+      "image": "",
+      "active": true
+    }
+  ]
+}
