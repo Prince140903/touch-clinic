@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { readServices, readDrafts, readSite, readDoctors, type Service, type Doctor } from '../../lib';
+import { readServices, readDrafts, readSite, readDoctors, type Service, type ServiceSection, type Doctor } from '../../lib';
 import { ServiceTemplateRenderer } from '../components/ServiceTemplates';
 
 const TEMPLATES = [
@@ -71,9 +71,9 @@ export default function Admin() {
     seoDescription: '',
   });
 
-  const [sections, setSections] = useState<{ title: string; body: string }[]>([
-    { title: 'Who it helps', body: '' },
-    { title: 'What to expect', body: '' },
+  const [sections, setSections] = useState<ServiceSection[]>([
+    { type: 'text', title: 'Who it helps', body: '' },
+    { type: 'text', title: 'What to expect', body: '' },
   ]);
 
   const computedSlug =
@@ -99,7 +99,11 @@ export default function Admin() {
     description:
       form.description.trim() ||
       'Your doctor will assess your concerns, explain the benefits, risks and alternatives, and recommend an appropriate plan.',
-    sections: sections.filter((s) => s.title.trim() || s.body.trim()),
+    sections: sections.filter((s) =>
+      s.type === 'slider' || s.type === 'image'
+        ? (s.images && s.images.length > 0) || s.title.trim() || s.body.trim()
+        : s.title.trim() || s.body.trim()
+    ),
     image: form.image.trim() || DEFAULT_IMAGE,
     gallery: gallery.length > 0 ? gallery : undefined,
     alt: form.alt.trim() || form.name.trim() || 'Touch Clinic service',
@@ -107,18 +111,74 @@ export default function Admin() {
     seoDescription: form.seoDescription.trim() || form.shortIntro.trim(),
   };
 
-  function addSection() {
-    setSections([...sections, { title: '', body: '' }]);
+  function addSection(type: 'text' | 'slider' | 'image' = 'text') {
+    setSections([
+      ...sections,
+      { type, title: '', body: '', ...(type !== 'text' ? { images: [], caption: '' } : {}) },
+    ]);
   }
 
-  function updateSection(index: number, field: 'title' | 'body', value: string) {
+  function updateSection(index: number, field: 'title' | 'body' | 'caption', value: string) {
     const next = [...sections];
     next[index] = { ...next[index], [field]: value };
     setSections(next);
   }
 
+  function moveSection(index: number, direction: -1 | 1) {
+    const target = index + direction;
+    if (target < 0 || target >= sections.length) return;
+    const next = [...sections];
+    const [moved] = next.splice(index, 1);
+    next.splice(target, 0, moved);
+    setSections(next);
+  }
+
   function removeSection(index: number) {
     setSections(sections.filter((_, i) => i !== index));
+  }
+
+  async function handleSectionImageUpload(
+    index: number,
+    e: React.ChangeEvent<HTMLInputElement>,
+    multiple: boolean
+  ) {
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
+    setUploading(true);
+    try {
+      const uploaded: string[] = [];
+      for (const file of files) {
+        const url = await uploadImageFile(file);
+        if (url) uploaded.push(url);
+      }
+      if (uploaded.length > 0) {
+        setSections((prev) =>
+          prev.map((sec, i) => {
+            if (i !== index) return sec;
+            const current = sec.images || [];
+            return {
+              ...sec,
+              images: multiple ? [...current, ...uploaded] : [uploaded[0]],
+            };
+          })
+        );
+      }
+    } catch (err) {
+      setMessage(err instanceof Error ? err.message : 'Upload failed');
+    } finally {
+      setUploading(false);
+      e.target.value = '';
+    }
+  }
+
+  function removeSectionImage(sectionIndex: number, imgIndex: number) {
+    setSections((prev) =>
+      prev.map((sec, i) =>
+        i === sectionIndex
+          ? { ...sec, images: (sec.images || []).filter((_, idx) => idx !== imgIndex) }
+          : sec
+      )
+    );
   }
 
   async function uploadImageFile(file: File): Promise<string | null> {
@@ -736,43 +796,150 @@ export default function Admin() {
                 </div>
 
                 <div className="border-t border-line pt-3 mt-1">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[0.76rem] font-bold text-brown">Content sections</span>
-                    <button
-                      type="button"
-                      onClick={addSection}
-                      className="text-[0.74rem] font-semibold text-gold hover:text-brown"
-                    >
-                      + Add section
-                    </button>
+                  <div className="flex items-center justify-between flex-wrap gap-2 mb-2.5">
+                    <span className="text-[0.76rem] font-bold text-brown">
+                      Content sections (drag-free reorderable)
+                    </span>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <button
+                        type="button"
+                        onClick={() => addSection('text')}
+                        className="text-[0.72rem] font-semibold px-2.5 py-1 border border-line bg-white text-brown hover:border-gold hover:text-gold transition-colors"
+                      >
+                        + Text Section
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => addSection('slider')}
+                        className="text-[0.72rem] font-semibold px-2.5 py-1 border border-line bg-white text-brown hover:border-gold hover:text-gold transition-colors"
+                      >
+                        + Image Slider
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => addSection('image')}
+                        className="text-[0.72rem] font-semibold px-2.5 py-1 border border-line bg-white text-brown hover:border-gold hover:text-gold transition-colors"
+                      >
+                        + Single Image
+                      </button>
+                    </div>
                   </div>
                   <div className="grid gap-3">
-                    {sections.map((sec, idx) => (
-                      <div key={idx} className="bg-cream border border-line p-3 grid gap-2">
-                        <div className="flex items-center justify-between gap-2">
+                    {sections.map((sec, idx) => {
+                      const secType = sec.type || 'text';
+                      return (
+                        <div key={idx} className="bg-cream border border-line p-3 grid gap-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[0.65rem] uppercase tracking-[1.2px] font-bold px-2 py-0.5 bg-sand text-brown border border-line">
+                              {secType === 'slider'
+                                ? 'Image Slider'
+                                : secType === 'image'
+                                  ? 'Single Image'
+                                  : 'Text'}
+                            </span>
+                            <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                disabled={idx === 0}
+                                onClick={() => moveSection(idx, -1)}
+                                title="Move up"
+                                className="text-[0.75rem] px-2 py-0.5 border border-line bg-white text-brown disabled:opacity-35 hover:border-gold"
+                              >
+                                ↑
+                              </button>
+                              <button
+                                type="button"
+                                disabled={idx === sections.length - 1}
+                                onClick={() => moveSection(idx, 1)}
+                                title="Move down"
+                                className="text-[0.75rem] px-2 py-0.5 border border-line bg-white text-brown disabled:opacity-35 hover:border-gold"
+                              >
+                                ↓
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => removeSection(idx)}
+                                className="text-[0.72rem] text-muted hover:text-brown px-2"
+                              >
+                                Remove
+                              </button>
+                            </div>
+                          </div>
+
                           <input
-                            className="border border-line p-2 bg-white text-[0.82rem] font-semibold text-brown flex-1"
-                            placeholder="Section heading (e.g. Who it helps)"
+                            className="border border-line p-2 bg-white text-[0.82rem] font-semibold text-brown w-full"
+                            placeholder={
+                              secType === 'text'
+                                ? 'Section heading (e.g. Who it helps)'
+                                : 'Optional section heading'
+                            }
                             value={sec.title}
                             onChange={(e) => updateSection(idx, 'title', e.target.value)}
                           />
-                          <button
-                            type="button"
-                            onClick={() => removeSection(idx)}
-                            className="text-[0.72rem] text-muted hover:text-brown px-2"
-                          >
-                            Remove
-                          </button>
+
+                          {secType === 'text' ? (
+                            <textarea
+                              rows={2}
+                              className="border border-line p-2 bg-white text-[0.82rem] text-ink"
+                              placeholder="Section body text"
+                              value={sec.body}
+                              onChange={(e) => updateSection(idx, 'body', e.target.value)}
+                            />
+                          ) : (
+                            <div className="grid gap-2">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <label className="text-[0.74rem] font-semibold px-3 py-1.5 bg-white border border-line text-brown hover:border-gold cursor-pointer">
+                                  {secType === 'slider' ? 'Upload slider images' : 'Upload image'}
+                                  <input
+                                    type="file"
+                                    accept="image/jpeg,image/png,image/webp"
+                                    multiple={secType === 'slider'}
+                                    onChange={(e) =>
+                                      handleSectionImageUpload(idx, e, secType === 'slider')
+                                    }
+                                    className="hidden"
+                                  />
+                                </label>
+                                <span className="text-[0.7rem] text-muted">
+                                  {secType === 'slider'
+                                    ? `${(sec.images || []).length} image(s) added`
+                                    : (sec.images || []).length > 0
+                                      ? '1 image selected'
+                                      : 'No image selected'}
+                                </span>
+                              </div>
+                              {(sec.images || []).length > 0 && (
+                                <div className="flex gap-2 flex-wrap">
+                                  {(sec.images || []).map((imgUrl, imgIdx) => (
+                                    <div key={imgIdx} className="relative group">
+                                      <img
+                                        src={imgUrl}
+                                        alt=""
+                                        className="w-16 h-16 object-cover border border-line"
+                                      />
+                                      <button
+                                        type="button"
+                                        onClick={() => removeSectionImage(idx, imgIdx)}
+                                        className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-deep text-white text-[0.65rem] flex items-center justify-center"
+                                        title="Remove image"
+                                      >
+                                        ×
+                                      </button>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                              <input
+                                className="border border-line p-2 bg-white text-[0.78rem] text-ink"
+                                placeholder="Optional caption"
+                                value={sec.caption || ''}
+                                onChange={(e) => updateSection(idx, 'caption', e.target.value)}
+                              />
+                            </div>
+                          )}
                         </div>
-                        <textarea
-                          rows={2}
-                          className="border border-line p-2 bg-white text-[0.82rem] text-ink"
-                          placeholder="Section body text"
-                          value={sec.body}
-                          onChange={(e) => updateSection(idx, 'body', e.target.value)}
-                        />
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
 
