@@ -91,24 +91,12 @@ export default function SiteHeader() {
 
                   <div
                     className={`absolute left-0 top-full pt-2 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-40 ${
-                      isMultiBranch ? 'min-w-[620px]' : 'min-w-[240px]'
+                      isMultiBranch ? 'w-[min(820px,90vw)]' : 'min-w-[260px]'
                     }`}
                   >
-                    <div className="bg-white border border-line shadow-[0_18px_40px_rgba(36,18,5,0.12)] p-5">
-                      <div className="flex items-center justify-between border-b border-line pb-2.5 mb-3">
-                        <span className="text-[0.68rem] tracking-[1.8px] uppercase font-bold text-gold">
-                          {formatLabel(g)}
-                        </span>
-                        <Link
-                          href={`/category/${g}`}
-                          className="text-[0.72rem] font-semibold text-brown hover:text-gold transition-colors"
-                        >
-                          {formatLabel(g)} Overview →
-                        </Link>
-                      </div>
-
+                    <div className="bg-white border border-line border-t-2 border-t-gold shadow-[0_18px_40px_rgba(36,18,5,0.12)] p-6">
                       <div
-                        className={`grid gap-6 ${
+                        className={`grid gap-8 ${
                           subKeys.length >= 3
                             ? 'grid-cols-3'
                             : subKeys.length === 2
@@ -116,27 +104,48 @@ export default function SiteHeader() {
                               : 'grid-cols-1'
                         }`}
                       >
-                        {subKeys.map((sub) => (
-                          <div key={sub}>
-                            {isMultiBranch && (
-                              <div className="text-[0.68rem] tracking-[1.4px] uppercase font-bold text-brown mb-2 pb-1 border-b border-line/60">
+                        {subKeys.map((sub) => {
+                          const branchServices = subMap[sub] || [];
+                          return (
+                            <div key={sub}>
+                              <div className="text-[0.7rem] tracking-[1.5px] uppercase font-bold text-gold mb-3 pb-2 border-b border-line">
                                 {formatLabel(sub)}
                               </div>
-                            )}
-                            <ul className="grid gap-1.5 list-none p-0 m-0">
-                              {subMap[sub].map((svc) => (
-                                <li key={svc.id}>
+                              <ul className="grid gap-2 list-none p-0 m-0">
+                                <li>
                                   <Link
-                                    href={`/services/${svc.category}/${svc.slug}`}
-                                    className="block text-[0.78rem] text-muted hover:text-brown hover:translate-x-0.5 transition-all py-0.5"
+                                    href={`/category/${g}`}
+                                    className="block text-[0.82rem] text-ink font-medium hover:text-gold transition-colors py-0.5"
                                   >
-                                    {svc.name}
+                                    Overview
                                   </Link>
                                 </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
+                                {branchServices.map((svc) => (
+                                  <li key={svc.id}>
+                                    <Link
+                                      href={`/services/${svc.category}/${svc.slug}`}
+                                      className="block text-[0.82rem] text-muted hover:text-brown hover:translate-x-0.5 transition-all py-0.5"
+                                    >
+                                      {svc.name}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      <div className="mt-5 pt-3 border-t border-line/70 flex items-center justify-between text-[0.76rem]">
+                        <span className="text-muted">
+                          Specialist-led {formatLabel(g)} consultations
+                        </span>
+                        <Link
+                          href="/contact"
+                          className="font-semibold text-brown hover:text-gold transition-colors"
+                        >
+                          Book a Consultation →
+                        </Link>
                       </div>
                     </div>
                   </div>

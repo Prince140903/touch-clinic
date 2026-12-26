@@ -121,6 +121,85 @@
       "alt": "asdasdasdasd",
       "seoTitle": "sadasdasd",
       "seoDescription": "asdasdaaaaaaaaaaad"
+    },
+    {
+      "id": "skin-brightening-glow",
+      "name": "Glow & Brightening",
+      "slug": "skin-brightening-glow",
+      "category": "skin",
+      "subcategory": "pigmentation",
+      "template": "split",
+      "status": "published",
+      "active": true,
+      "shortIntro": "Addressing surface-level tanning and deeper melanin production for a brighter, even-toned complexion.",
+      "description": "Achieving a brighter, glowing complexion involves addressing both surface-level tanning and deeper-level melanin production. Skin darkening is often a protective response or a result of cellular fatigue, and medical dermatology offers targeted ways to reverse these effects safely.",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Causes of Skin Tanning & Darkening",
+          "body": "Skin darkening occurs when melanocytes (pigment-producing cells) increase melanin production due to UV exposure, hormonal changes, post-inflammatory hyperpigmentation (PIH), environmental stress, or internal factors."
+        },
+        {
+          "type": "slider",
+          "title": "Treatment Gallery",
+          "body": "",
+          "images": [
+            "/uploads/image185.jpg",
+            "/uploads/image184.jpg",
+            "/uploads/image184.jpg"
+          ],
+          "caption": "Customised brightening and laser toning sessions tailored to your skin type."
+        },
+        {
+          "type": "text",
+          "title": "Topicals (First Line of Defense)",
+          "body": "Vitamin C, Niacinamide, Retinoids, Alpha Arbutin, and Kojic Acid are commonly prescribed for brightening. Each works differently, and our doctors select the right combination for your skin condition."
+        },
+        {
+          "type": "text",
+          "title": "Injectables & Skin Boosters",
+          "body": "Injectables deliver nutrients directly into the skin layers or bloodstream for higher absorption. Glutathione, Hyaluronic Acid skin boosters, and vitamin-rich drips act as antioxidants and deep moisturising agents."
+        }
+      ],
+      "image": "/uploads/image184.jpg",
+      "alt": "Skin brightening and glow treatment at The Touch Clinic",
+      "seoTitle": "Glow & Brightening | Touch Clinic",
+      "seoDescription": "Dermatologist-led skin brightening and glow treatments at The Touch Clinic."
+    },
+    {
+      "id": "acne-and-acne-scars",
+      "name": "Acne & Acne Scars",
+      "slug": "acne-and-acne-scars",
+      "category": "skin",
+      "subcategory": "laser-corrections",
+      "template": "story",
+      "status": "published",
+      "active": true,
+      "shortIntro": "Laser-assisted dermatology to calm active acne, reduce inflammation, and remodel post-acne scars.",
+      "description": "Acne and post-acne scarring require a staged medical approach. At The Touch Clinic, we combine targeted dermatological care with precision laser resurfacing to calm active breakouts and stimulate healthy collagen remodelling.",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Comprehensive Assessment",
+          "body": "Your doctor evaluates active inflammation, scar depth (ice-pick, boxcar, or rolling scars), and skin sensitivity before designing a personalised treatment plan."
+        },
+        {
+          "type": "image",
+          "title": "Precision Laser Resurfacing",
+          "body": "",
+          "images": ["/uploads/1797797933111-c0qxa7.jpg"],
+          "caption": "Targeted laser energy stimulates collagen remodelling with minimal downtime."
+        },
+        {
+          "type": "text",
+          "title": "Recovery & Aftercare",
+          "body": "Collagen remodelling occurs gradually over multiple sessions. We provide clear post-procedure barrier care and sun-protection guidance to protect your results."
+        }
+      ],
+      "image": "/uploads/1797797933111-c0qxa7.jpg",
+      "alt": "Acne and acne scar laser treatment at The Touch Clinic",
+      "seoTitle": "Acne & Acne Scars | Touch Clinic",
+      "seoDescription": "Laser-assisted acne and acne scar treatments at The Touch Clinic."
     }
   ]
 }

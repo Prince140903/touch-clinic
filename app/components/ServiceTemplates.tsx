@@ -165,12 +165,13 @@ export function EditorialTemplate({ service, treatmentNotice }: TemplateProps) {
   return (
     <>
       <section className="bg-brown text-white py-20">
-        <div className="max-w-[1240px] mx-auto px-7 max-md:px-5 animate-fade-up">
+        <div className="max-w-[1240px] mx-auto px-7 max-md:px-5 animate-slide-left">
           <span className="text-[0.7rem] tracking-[2px] uppercase font-bold text-gold2">
             {service.category} · {service.subcategory}
           </span>
           <h1 className="text-[4rem] max-md:text-[3rem] mt-4">{service.name}</h1>
-          <p className="max-w-[620px] text-[#eee6dc] mt-3 text-[1.02rem]">{service.shortIntro}</p>
+          <div className="w-20 h-[2px] bg-gold2 mt-4 animate-line-grow" />
+          <p className="max-w-[620px] text-[#eee6dc] mt-4 text-[1.02rem]">{service.shortIntro}</p>
         </div>
       </section>
       <main className="py-[70px]">
@@ -221,11 +222,12 @@ export function ClinicalTemplate({ service, treatmentNotice }: TemplateProps) {
     <>
       <section className="bg-sand border-b border-line py-16">
         <div className="max-w-[1140px] mx-auto px-7 max-md:px-5 grid grid-cols-[1.2fr_0.8fr] max-md:grid-cols-1 gap-10 items-center">
-          <div className="animate-fade-up">
+          <div className="animate-slide-left">
             <span className="text-[0.7rem] tracking-[2px] uppercase font-bold text-gold">
               Clinical Pathway · {service.category} / {service.subcategory}
             </span>
             <h1 className="text-[3.6rem] max-md:text-[2.7rem] text-brown mt-3">{service.name}</h1>
+            <div className="w-16 h-[2px] bg-gold mt-3 animate-line-grow" />
             <p className="text-muted mt-4 text-[1rem] max-w-[540px]">{service.shortIntro}</p>
             <div className="mt-6">
               <Link
@@ -359,11 +361,12 @@ export function SplitTemplate({ service, treatmentNotice }: TemplateProps) {
     <>
       <section className="grid grid-cols-2 max-[960px]:grid-cols-1 min-h-[480px]">
         <div className="bg-brown text-white p-14 max-md:p-7 flex flex-col justify-center">
-          <div className="max-w-[520px] ml-auto max-[960px]:ml-0 animate-fade-up">
+          <div className="max-w-[520px] ml-auto max-[960px]:ml-0 animate-slide-left">
             <span className="text-[0.7rem] tracking-[2px] uppercase font-bold text-gold2">
               {service.category} · {service.subcategory}
             </span>
             <h1 className="text-[3.6rem] max-md:text-[2.8rem] mt-3">{service.name}</h1>
+            <div className="w-16 h-[2px] bg-gold2 mt-3 animate-line-grow" />
             <p className="text-[#eee6dc] mt-4 text-[0.98rem]">{service.shortIntro}</p>
             <div className="mt-7">
               <Link
