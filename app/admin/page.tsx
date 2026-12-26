@@ -34,9 +34,20 @@ export default function Admin() {
 
   const [activeTab, setActiveTab] = useState<NavTab>('overview');
   const [showPreview, setShowPreview] = useState(false);
-  const [services, setServices] = useState<Service[]>(
-    initialDrafts.length > 0 ? initialDrafts : initialPublished
-  );
+  const [services, setServices] = useState<Service[]>(() => {
+    if (typeof window !== 'undefined') {
+      const raw = window.localStorage.getItem('touchclinic_draft_services');
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        } catch {
+          // ignore invalid stored draft
+        }
+      }
+    }
+    return initialDrafts.length > 0 ? initialDrafts : initialPublished;
+  });
   const [doctors, setDoctors] = useState<Doctor[]>(readDoctors());
   const [editingDoctorId, setEditingDoctorId] = useState<string | null>(null);
   const [doctorForm, setDoctorForm] = useState<Omit<Doctor, 'id'>>({
@@ -248,27 +259,25 @@ export default function Admin() {
     setSaving(true);
     setMessage('');
     try {
-      const saveRes = await fetch('/api/admin/save', {
+      if (!publishAfter) {
+        window.localStorage.setItem('touchclinic_draft_services', JSON.stringify(nextServices));
+        setMessage('Draft saved');
+        return;
+      }
+
+      const pubRes = await fetch('/api/admin/publish', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify({ services: nextServices }),
       });
-      const saveData = await saveRes.json();
-      if (!saveRes.ok) {
-        setMessage(saveData.error || 'Failed to save draft');
-        return;
-      }
-
-      if (publishAfter) {
-        const pubRes = await fetch('/api/admin/publish', {
-          method: 'POST',
-          credentials: 'include',
-        });
-        const pubData = await pubRes.json();
-        setMessage(pubData.message || pubData.error || 'Publish failed');
+      const pubData = await pubRes.json();
+      if (pubRes.ok) {
+        window.localStorage.removeItem('touchclinic_draft_services');
+        setServices(nextServices);
+        setMessage(pubData.message || 'Published');
       } else {
-        setMessage(saveData.message || 'Draft saved');
+        setMessage(pubData.error || 'Publish failed');
       }
     } finally {
       setSaving(false);
