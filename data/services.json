@@ -121,6 +121,34 @@
       "alt": "asdasdasdasd",
       "seoTitle": "sadasdasd",
       "seoDescription": "asdasdaaaaaaaaaaad"
+    },
+    {
+      "id": "anti-aging-treatment",
+      "name": "anti-aging treatment",
+      "slug": "anti-aging-treatment",
+      "category": "skin",
+      "subcategory": "anti-aging",
+      "template": "editorial",
+      "status": "published",
+      "active": true,
+      "shortIntro": "A considered approach to your care, tailored following a clinical consultation.",
+      "description": "Your doctor will assess your concerns, explain the benefits, risks and alternatives, and recommend an appropriate plan.",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Who it helps",
+          "body": ""
+        },
+        {
+          "type": "text",
+          "title": "What to expect",
+          "body": ""
+        }
+      ],
+      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=85",
+      "alt": "anti-aging treatment",
+      "seoTitle": "anti-aging treatment | Touch Clinic",
+      "seoDescription": ""
     }
   ]
 }
