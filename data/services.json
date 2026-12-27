@@ -187,7 +187,9 @@
           "type": "image",
           "title": "Precision Laser Resurfacing",
           "body": "",
-          "images": ["/uploads/1797797933111-c0qxa7.jpg"],
+          "images": [
+            "/uploads/1797797933111-c0qxa7.jpg"
+          ],
           "caption": "Targeted laser energy stimulates collagen remodelling with minimal downtime."
         },
         {
@@ -200,6 +202,168 @@
       "alt": "Acne and acne scar laser treatment at The Touch Clinic",
       "seoTitle": "Acne & Acne Scars | Touch Clinic",
       "seoDescription": "Laser-assisted acne and acne scar treatments at The Touch Clinic."
+    },
+    {
+      "id": "skin-melasma-management",
+      "name": "Melasma Management",
+      "slug": "melasma-management",
+      "category": "skin",
+      "subcategory": "pigmentation",
+      "template": "clinical",
+      "status": "published",
+      "active": true,
+      "shortIntro": "Targeted dermatologist-led protocols for stubborn facial pigmentation, melasma, and uneven skin tone.",
+      "description": "Melasma is a chronic pigmentary condition triggered by UV exposure, hormonal shifts, and cellular stress. Effective management requires combining gentle pigment-regulating topicals, sun protection, and medical-grade laser toning without triggering rebound pigmentation.",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Understanding Melasma & Triggers",
+          "body": "Melasma appears as symmetrical brown or greyish patches on the cheeks, forehead, or upper lip. UV radiation, heat, hormonal changes, and inflammation stimulate melanocytes to overproduce pigment."
+        },
+        {
+          "type": "slider",
+          "title": "Clinical Care Gallery",
+          "body": "",
+          "images": [
+            "/uploads/image104.jpg",
+            "/uploads/image184.jpg"
+          ],
+          "caption": "Gentle, non-ablative laser toning and barrier-supportive skincare."
+        },
+        {
+          "type": "text",
+          "title": "Medical Topicals & Peels",
+          "body": "Prescription-strength pigment regulators, Vitamin C, Azelaic Acid, and controlled chemical peels help fade superficial melanin while calming melanocyte activity."
+        },
+        {
+          "type": "text",
+          "title": "Laser Toning & Maintenance",
+          "body": "Low-fluence Q-switched laser toning shatters deep dermal pigment into microscopic particles cleared naturally by the body, paired with strict daily photoprotection."
+        }
+      ],
+      "image": "/uploads/image104.jpg",
+      "alt": "Melasma management treatment at The Touch Clinic",
+      "seoTitle": "Melasma Management | Touch Clinic",
+      "seoDescription": "Dermatologist-led melasma and hyperpigmentation management at The Touch Clinic."
+    },
+    {
+      "id": "hair-scalp-dandruff-health",
+      "name": "Scalp & Dandruff Health (SCALPLase)",
+      "slug": "scalp-dandruff-health",
+      "category": "hair",
+      "subcategory": "hair-scalp",
+      "template": "editorial",
+      "status": "published",
+      "active": true,
+      "shortIntro": "Restoring your scalp ecosystem with non-ablative Er:YAG laser therapy, medicated care, and targeted biostimulation.",
+      "description": "Dandruff is technically a mild form of Seborrheic Dermatitis stemming from Malassezia yeast, excess sebum, and individual sensitivity. If ignored, an imbalanced scalp can progress into inflammation, folliculitis, or temporary hair shedding.",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Causes of Dandruff & Unhealthy Scalp",
+          "body": "Scalp imbalance typically stems from Malassezia yeast overgrowth, excess sebum production, dry skin, contact dermatitis, or environmental and lifestyle stress."
+        },
+        {
+          "type": "text",
+          "title": "How SCALPLase Regains Scalp Health",
+          "body": "SCALPLase utilizes the Er:YAG laser (2940 nm) in patented SMOOTH mode to deliver gentle, non-ablative thermal pulses. This increases microcirculation, delivers nutrients and oxygen to hair roots, and stimulates growth factors."
+        },
+        {
+          "type": "slider",
+          "title": "Scalp Therapy",
+          "body": "",
+          "images": [
+            "/uploads/image114.jpg",
+            "/uploads/image185.jpg"
+          ],
+          "caption": "Non-ablative thermal pulsing to restore a healthy scalp environment."
+        },
+        {
+          "type": "text",
+          "title": "Medicated Care & Lifestyle Support",
+          "body": "Alongside laser and DermaPen scalp cleansing, our doctors may recommend targeted shampoos (Ketoconazole, Zinc Pyrithione, Salicylic Acid) and nutritional support."
+        }
+      ],
+      "image": "/uploads/image114.jpg",
+      "alt": "Scalp and dandruff health treatment at The Touch Clinic",
+      "seoTitle": "Scalp & Dandruff Health (SCALPLase) | Touch Clinic",
+      "seoDescription": "Non-ablative laser scalp therapy and dandruff treatment at The Touch Clinic."
+    },
+    {
+      "id": "beauty-pmu-tattoo-removal",
+      "name": "PMU & Tattoo Removal",
+      "slug": "pmu-tattoo-removal",
+      "category": "beauty",
+      "subcategory": "spmu",
+      "template": "gallery",
+      "status": "published",
+      "active": true,
+      "shortIntro": "Precision Fotona Q-switched laser removal for unwanted semi-permanent makeup, eyebrows, lip blush, and traditional tattoos.",
+      "description": "Tattoo and PMU ink particles sit in the dermal layer where they are too large for the body to clear naturally. The Fotona Q-switched laser uses photoacoustic fragmentation to shatter trapped pigment into microscopic particles your lymphatic system can safely flush away.",
+      "sections": [
+        {
+          "type": "slider",
+          "title": "Precision Laser Removal",
+          "body": "",
+          "images": [
+            "/uploads/image109.jpg",
+            "/uploads/image184.jpg"
+          ],
+          "caption": "Safe, controlled pigment clearance for delicate facial areas and body tattoos."
+        },
+        {
+          "type": "text",
+          "title": "PMU & Delicate Facial Areas",
+          "body": "Semi-permanent makeup pigments often contain iron oxides. Our specialized Q-switched laser can be calibrated to avoid oxidizing the ink and safely treat delicate areas such as eyebrows and lip borders."
+        },
+        {
+          "type": "text",
+          "title": "Minimal Downtime & Versatility",
+          "body": "Designed for precision and safety across multiple ink depths and colours, with faster healing and effective clearance in fewer sessions."
+        }
+      ],
+      "image": "/uploads/image109.jpg",
+      "alt": "PMU and tattoo removal at The Touch Clinic",
+      "seoTitle": "PMU & Tattoo Removal | Touch Clinic",
+      "seoDescription": "Fotona Q-switched laser removal for semi-permanent makeup and tattoos at The Touch Clinic."
+    },
+    {
+      "id": "dental-painless-laser-dentistry",
+      "name": "Painless Laser Dentistry",
+      "slug": "painless-laser-dentistry",
+      "category": "dental",
+      "subcategory": "anti-aging",
+      "template": "split",
+      "status": "published",
+      "active": true,
+      "shortIntro": "Stress-free dental care without needles, bleeding, or loud drilling noises using advanced USA Biolase dental lasers.",
+      "description": "Touch Clinic utilizes the advanced Biolase USA Dental Laser to revolutionize modern dental care. By utilizing gentle laser energy instead of traditional drills and scalpels, we eliminate the heat, vibration, and noise that cause dental anxiety.",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Needle-Free & Anxiety-Free Care",
+          "body": "Ideal for patients with dental anxiety and children, laser dentistry minimizes discomfort, reduces the need for local anaesthesia, and avoids traditional drilling."
+        },
+        {
+          "type": "text",
+          "title": "Precision Gum & Soft Tissue Therapy",
+          "body": "Biolase laser energy sanitizes deep micro-channels and treats bleeding gums or minor soft-tissue procedures with minimal bleeding and faster healing."
+        },
+        {
+          "type": "slider",
+          "title": "Modern Laser Dentistry",
+          "body": "",
+          "images": [
+            "/uploads/image115.jpg",
+            "/uploads/image185.jpg"
+          ],
+          "caption": "Gentle, bloodless laser dental care for the whole family."
+        }
+      ],
+      "image": "/uploads/image115.jpg",
+      "alt": "Painless laser dentistry at The Touch Clinic",
+      "seoTitle": "Painless Laser Dentistry | Touch Clinic",
+      "seoDescription": "Experience stress-free, needle-free Biolase laser dentistry at The Touch Clinic."
     }
   ]
 }
