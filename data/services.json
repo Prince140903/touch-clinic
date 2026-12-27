@@ -187,9 +187,7 @@
           "type": "image",
           "title": "Precision Laser Resurfacing",
           "body": "",
-          "images": [
-            "/uploads/1797797933111-c0qxa7.jpg"
-          ],
+          "images": ["/uploads/image104.jpg"],
           "caption": "Targeted laser energy stimulates collagen remodelling with minimal downtime."
         },
         {
@@ -198,7 +196,7 @@
           "body": "Collagen remodelling occurs gradually over multiple sessions. We provide clear post-procedure barrier care and sun-protection guidance to protect your results."
         }
       ],
-      "image": "/uploads/1797797933111-c0qxa7.jpg",
+      "image": "/uploads/image104.jpg",
       "alt": "Acne and acne scar laser treatment at The Touch Clinic",
       "seoTitle": "Acne & Acne Scars | Touch Clinic",
       "seoDescription": "Laser-assisted acne and acne scar treatments at The Touch Clinic."
@@ -224,10 +222,7 @@
           "type": "slider",
           "title": "Clinical Care Gallery",
           "body": "",
-          "images": [
-            "/uploads/image104.jpg",
-            "/uploads/image184.jpg"
-          ],
+          "images": ["/uploads/image104.jpg", "/uploads/image184.jpg"],
           "caption": "Gentle, non-ablative laser toning and barrier-supportive skincare."
         },
         {
@@ -272,10 +267,7 @@
           "type": "slider",
           "title": "Scalp Therapy",
           "body": "",
-          "images": [
-            "/uploads/image114.jpg",
-            "/uploads/image185.jpg"
-          ],
+          "images": ["/uploads/image114.jpg", "/uploads/image185.jpg"],
           "caption": "Non-ablative thermal pulsing to restore a healthy scalp environment."
         },
         {
@@ -305,10 +297,7 @@
           "type": "slider",
           "title": "Precision Laser Removal",
           "body": "",
-          "images": [
-            "/uploads/image109.jpg",
-            "/uploads/image184.jpg"
-          ],
+          "images": ["/uploads/image109.jpg", "/uploads/image184.jpg"],
           "caption": "Safe, controlled pigment clearance for delicate facial areas and body tattoos."
         },
         {
@@ -353,10 +342,7 @@
           "type": "slider",
           "title": "Modern Laser Dentistry",
           "body": "",
-          "images": [
-            "/uploads/image115.jpg",
-            "/uploads/image185.jpg"
-          ],
+          "images": ["/uploads/image115.jpg", "/uploads/image185.jpg"],
           "caption": "Gentle, bloodless laser dental care for the whole family."
         }
       ],
