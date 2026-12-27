@@ -428,13 +428,13 @@ export default function Admin() {
   return (
     <div className="min-h-screen bg-[#f6f1e8] flex flex-col">
       {/* Top Bar */}
-      <header className="bg-deep text-white px-6 py-4 border-b border-gold/20">
-        <div className="max-w-[1360px] mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
+      <header className="bg-deep text-white px-6 max-md:px-4 py-4 max-md:py-3 border-b border-gold/20">
+        <div className="max-w-[1360px] mx-auto flex items-center justify-between flex-wrap gap-2">
+          <div className="flex items-center gap-3 flex-wrap">
             <span className="font-serif text-[1.4rem]">
               touch<span className="text-gold2">clinic</span>
             </span>
-            <span className="text-[0.72rem] uppercase tracking-[1.5px] text-gold2/80 border-l border-white/20 pl-3">
+            <span className="text-[0.72rem] uppercase tracking-[1.5px] text-gold2/80 border-l border-white/20 pl-3 max-sm:hidden">
               CMS Workspace
             </span>
           </div>
@@ -462,7 +462,7 @@ export default function Admin() {
                     setActiveTab(item.id);
                     setMessage('');
                   }}
-                  className={`flex items-center justify-between px-3 py-2.5 rounded-[4px] text-[0.82rem] font-medium text-left transition-colors ${
+                  className={`flex items-center justify-between gap-2 px-3 py-2.5 max-md:px-2.5 max-md:py-1.5 rounded-[4px] text-[0.82rem] max-md:text-[0.76rem] font-medium text-left whitespace-nowrap transition-colors ${
                     isActive
                       ? 'bg-brown text-white'
                       : 'text-ink hover:bg-sand/70 hover:text-brown'
@@ -624,7 +624,7 @@ export default function Admin() {
                 </button>
               </div>
 
-              <div className="bg-white border border-line p-6 grid gap-3.5 max-w-[860px]">
+              <div className="bg-white border border-line p-6 max-sm:p-4 grid gap-3.5 max-w-[860px]">
                 <div className="grid grid-cols-2 max-sm:grid-cols-1 gap-3">
                   <label className="text-[0.76rem] font-bold text-brown grid gap-1">
                     Service name *
