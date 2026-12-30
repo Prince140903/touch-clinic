@@ -8,8 +8,8 @@ const faqs = [
     'Before any treatment, your doctor will assess you, explain the benefits, risks and alternatives, and give you a cost estimate.',
   ],
   [
-    'Where is The Touch Clinic?',
-    'Prasanth Trade Centre, 3rd Floor, Metro Pillar No. 1014, Vadakkekotta, Thripunithura, Kerala.',
+    'Where is Touch Clinic?',
+    'Prasanth Trade Centre, 3rd Floor, Metro Pillar No. 1014, Vadakkekotta, Thripunithura, Kochi 682301, Kerala.',
   ],
   ['Do results vary?', 'Yes. Results vary from person to person and are not guaranteed.'],
 ];

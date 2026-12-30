@@ -6,9 +6,9 @@ import { cn } from "@/lib/utils";
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "The Touch Clinic | The change you deserve",
+  title: "Touch Clinic | Skin, Hair & Dental Care, Thripunithura, Kochi",
   description:
-    "Specialist-led aesthetic medicine for skin, hair, dental health and women’s wellness.",
+    "Specialist-led skin, hair, dental care and women’s wellness in Vadakkekotta, Thripunithura, Kochi.",
 };
 export default function RootLayout({
   children,

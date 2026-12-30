@@ -44,7 +44,7 @@ export default function SiteHeader() {
             <a href="tel:+917356380380" className="text-[#e4c98f]">
               Call +91 73563 80380
             </a>{' '}
-            · Vadakkekotta, Thripunithura ·{' '}
+            · Vadakkekotta, Thripunithura, Kochi ·{' '}
             <Link href="/about" className="text-[#e4c98f]">
               About
             </Link>{' '}

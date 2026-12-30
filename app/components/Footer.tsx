@@ -29,9 +29,9 @@ export default function Footer() {
         <div className="max-w-[1240px] mx-auto px-7 max-md:px-5 grid grid-cols-[1.4fr_1fr_1fr] max-[1100px]:grid-cols-2 max-md:grid-cols-1 gap-10 pb-[35px] border-b border-white/12">
           <div>
             <h3 className="text-white text-[1.8rem]">
-              the<span className="text-gold2">touch</span>
+              Touch <span className="text-gold2">Clinic</span>
             </h3>
-            <small className="text-[#a89b8e]">The change you deserve.</small>
+            <small className="text-[#a89b8e]">Skin, Hair, Dental Care &amp; Women&apos;s Wellness</small>
           </div>
           <div>
             <h4 className="font-sans text-[0.68rem] uppercase tracking-[1.5px] text-gold2">
@@ -54,9 +54,20 @@ export default function Footer() {
             </p>
           </div>
         </div>
-        <div className="max-w-[1240px] mx-auto px-7 max-md:px-5 pt-5">
+        <div className="max-w-[1240px] mx-auto px-7 max-md:px-5 pt-5 flex flex-wrap justify-between gap-3">
           <small className="text-[#a89b8e]">
-            {s.footerNotice} · <Link href="/privacy">Privacy & Disclaimer</Link>
+            © 2026 Touch Clinic · {s.footerNotice}
+          </small>
+          <small className="text-[#a89b8e] flex flex-wrap gap-3">
+            <Link href="/faq">FAQs</Link>
+            <span>·</span>
+            <Link href="/category/skin-body-analysis">Skin &amp; Body Analysis</Link>
+            <span>·</span>
+            <Link href="/category/beauty">Beauty (SPMU)</Link>
+            <span>·</span>
+            <Link href="/news">News &amp; Blog</Link>
+            <span>·</span>
+            <Link href="/privacy">Privacy &amp; Disclaimer</Link>
           </small>
         </div>
       </footer>

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { readServices, readDrafts, readSite, readDoctors, type Service, type ServiceSection, type Doctor } from '../../lib';
+import { readServices, readDrafts, readSite, readDoctors, readPosts, type Service, type ServiceSection, type Doctor, type Post } from '../../lib';
 import { ServiceTemplateRenderer } from '../components/ServiceTemplates';
 
 const TEMPLATES = [
@@ -16,13 +16,14 @@ const TEMPLATES = [
 const DEFAULT_IMAGE =
   'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=85';
 
-type NavTab = 'overview' | 'services' | 'add-service' | 'home' | 'doctors' | 'site-info';
+type NavTab = 'overview' | 'services' | 'add-service' | 'home' | 'doctors' | 'posts' | 'site-info';
 
 const NAV_ITEMS: { id: NavTab; label: string; badge?: string }[] = [
   { id: 'overview', label: 'Dashboard' },
   { id: 'services', label: 'All Services' },
   { id: 'add-service', label: '+ Add Service' },
   { id: 'doctors', label: 'Doctors' },
+  { id: 'posts', label: 'News & Blog' },
   { id: 'home', label: 'Home Page' },
   { id: 'site-info', label: 'Site Info' },
 ];
@@ -49,6 +50,19 @@ export default function Admin() {
     return initialDrafts.length > 0 ? initialDrafts : initialPublished;
   });
   const [doctors, setDoctors] = useState<Doctor[]>(readDoctors());
+  const [posts, setPosts] = useState<Post[]>(readPosts());
+  const [editingPostId, setEditingPostId] = useState<string | null>(null);
+  const [postForm, setPostForm] = useState<Omit<Post, 'id'>>({
+    title: '',
+    slug: '',
+    category: 'Blog',
+    date: new Date().toISOString().slice(0, 10),
+    author: 'Touch Clinic Editorial',
+    excerpt: '',
+    content: '',
+    image: '',
+    published: true,
+  });
   const [editingDoctorId, setEditingDoctorId] = useState<string | null>(null);
   const [doctorForm, setDoctorForm] = useState<Omit<Doctor, 'id'>>({
     name: '',
@@ -306,6 +320,64 @@ export default function Admin() {
     );
     setServices(nextServices);
     await persistDrafts(nextServices, true);
+  }
+
+  async function savePostsList(nextPosts: Post[], successMsg = 'Posts updated') {
+    setSaving(true);
+    setMessage('');
+    const res = await fetch('/api/admin/posts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ posts: nextPosts }),
+    });
+    const data = await res.json();
+    setSaving(false);
+    if (res.ok) {
+      setPosts(nextPosts);
+      setMessage(successMsg);
+    } else {
+      setMessage(data.error || 'Could not save posts');
+    }
+  }
+
+  async function handleSavePost(e: React.FormEvent) {
+    e.preventDefault();
+    if (!postForm.title.trim()) {
+      setMessage('Please enter a post title.');
+      return;
+    }
+    const slug =
+      postForm.slug.trim() ||
+      postForm.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '');
+    if (editingPostId) {
+      const next = posts.map((p) =>
+        p.id === editingPostId ? { ...postForm, slug, id: editingPostId } : p
+      );
+      await savePostsList(next, 'Post updated.');
+    } else {
+      const newPost: Post = { ...postForm, slug, id: `${slug}-${Date.now()}` };
+      await savePostsList([newPost, ...posts], 'Post added.');
+    }
+    setEditingPostId(null);
+    setPostForm({
+      title: '',
+      slug: '',
+      category: 'Blog',
+      date: new Date().toISOString().slice(0, 10),
+      author: 'Touch Clinic Editorial',
+      excerpt: '',
+      content: '',
+      image: '',
+      published: true,
+    });
+  }
+
+  async function handleDeletePost(id: string) {
+    const next = posts.filter((p) => p.id !== id);
+    await savePostsList(next, 'Post removed.');
   }
 
   async function saveDoctorsList(nextDoctors: Doctor[], successMsg = 'Doctors updated') {
@@ -1273,6 +1345,219 @@ export default function Admin() {
                 {message && <p className="text-[0.82rem] text-brown font-medium">{message}</p>}
               </div>
             </section>
+          )}
+
+          {activeTab === 'posts' && (
+            <div className="grid gap-6">
+              <div className="bg-white border border-line p-6 rounded-[4px]">
+                <h2 className="text-[1.4rem] text-brown mb-4">
+                  {editingPostId ? 'Edit News / Blog Post' : 'Add News / Blog Post'}
+                </h2>
+                <form onSubmit={handleSavePost} className="grid gap-4">
+                  <div className="grid grid-cols-2 max-md:grid-cols-1 gap-4">
+                    <div>
+                      <label className="block text-[0.75rem] font-semibold text-brown mb-1">
+                        Title *
+                      </label>
+                      <input
+                        className="w-full border border-line px-3 py-2 text-[0.85rem] rounded-[4px]"
+                        value={postForm.title}
+                        onChange={(e) => setPostForm({ ...postForm, title: e.target.value })}
+                        placeholder="e.g. Understanding PCOS-Related Skin Changes"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[0.75rem] font-semibold text-brown mb-1">
+                        URL Slug (optional)
+                      </label>
+                      <input
+                        className="w-full border border-line px-3 py-2 text-[0.85rem] rounded-[4px]"
+                        value={postForm.slug}
+                        onChange={(e) => setPostForm({ ...postForm, slug: e.target.value })}
+                        placeholder="auto-generated-from-title"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-3 max-md:grid-cols-1 gap-4">
+                    <div>
+                      <label className="block text-[0.75rem] font-semibold text-brown mb-1">
+                        Category
+                      </label>
+                      <select
+                        className="w-full border border-line px-3 py-2 text-[0.85rem] rounded-[4px] bg-white"
+                        value={postForm.category}
+                        onChange={(e) =>
+                          setPostForm({
+                            ...postForm,
+                            category: e.target.value as 'News' | 'Blog',
+                          })
+                        }
+                      >
+                        <option value="Blog">Blog</option>
+                        <option value="News">News</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-[0.75rem] font-semibold text-brown mb-1">
+                        Date
+                      </label>
+                      <input
+                        type="date"
+                        className="w-full border border-line px-3 py-2 text-[0.85rem] rounded-[4px]"
+                        value={postForm.date}
+                        onChange={(e) => setPostForm({ ...postForm, date: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[0.75rem] font-semibold text-brown mb-1">
+                        Author
+                      </label>
+                      <input
+                        className="w-full border border-line px-3 py-2 text-[0.85rem] rounded-[4px]"
+                        value={postForm.author}
+                        onChange={(e) => setPostForm({ ...postForm, author: e.target.value })}
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[0.75rem] font-semibold text-brown mb-1">
+                      Image URL (optional)
+                    </label>
+                    <input
+                      className="w-full border border-line px-3 py-2 text-[0.85rem] rounded-[4px]"
+                      value={postForm.image || ''}
+                      onChange={(e) => setPostForm({ ...postForm, image: e.target.value })}
+                      placeholder="https://..."
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[0.75rem] font-semibold text-brown mb-1">
+                      Short Excerpt
+                    </label>
+                    <textarea
+                      rows={2}
+                      className="w-full border border-line px-3 py-2 text-[0.85rem] rounded-[4px]"
+                      value={postForm.excerpt}
+                      onChange={(e) => setPostForm({ ...postForm, excerpt: e.target.value })}
+                      placeholder="Brief summary shown on the News & Blog listing page..."
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[0.75rem] font-semibold text-brown mb-1">
+                      Article Content (separate paragraphs with a blank line)
+                    </label>
+                    <textarea
+                      rows={6}
+                      className="w-full border border-line px-3 py-2 text-[0.85rem] rounded-[4px]"
+                      value={postForm.content}
+                      onChange={(e) => setPostForm({ ...postForm, content: e.target.value })}
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between pt-2">
+                    <label className="flex items-center gap-2 text-[0.84rem] text-brown">
+                      <input
+                        type="checkbox"
+                        checked={postForm.published}
+                        onChange={(e) =>
+                          setPostForm({ ...postForm, published: e.target.checked })
+                        }
+                      />
+                      Published (visible on website)
+                    </label>
+                    <div className="flex gap-2">
+                      {editingPostId && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingPostId(null);
+                            setPostForm({
+                              title: '',
+                              slug: '',
+                              category: 'Blog',
+                              date: new Date().toISOString().slice(0, 10),
+                              author: 'Touch Clinic Editorial',
+                              excerpt: '',
+                              content: '',
+                              image: '',
+                              published: true,
+                            });
+                          }}
+                          className="px-4 py-2 border border-line text-[0.8rem] rounded-[4px]"
+                        >
+                          Cancel
+                        </button>
+                      )}
+                      <button
+                        type="submit"
+                        disabled={saving}
+                        className="px-5 py-2 bg-gold text-white text-[0.8rem] font-semibold rounded-[4px] hover:bg-brown transition-colors"
+                      >
+                        {editingPostId ? 'Update Post' : 'Save Post'}
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+              <div className="bg-white border border-line p-6 rounded-[4px]">
+                <h3 className="text-[1.2rem] text-brown mb-4">
+                  All News &amp; Blog Posts ({posts.length})
+                </h3>
+                <div className="grid gap-3">
+                  {posts.map((post) => (
+                    <div
+                      key={post.id}
+                      className="border border-line p-4 flex items-center justify-between gap-4 max-md:flex-col max-md:items-start"
+                    >
+                      <div>
+                        <div className="text-[0.7rem] uppercase tracking-[1.2px] font-bold text-gold">
+                          {post.category} · {post.date} ·{' '}
+                          {post.published ? 'Published' : 'Draft'}
+                        </div>
+                        <div className="font-semibold text-brown text-[0.95rem]">
+                          {post.title}
+                        </div>
+                        <div className="text-[0.8rem] text-muted">{post.excerpt}</div>
+                      </div>
+                      <div className="flex gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingPostId(post.id);
+                            setPostForm({
+                              title: post.title,
+                              slug: post.slug,
+                              category: post.category,
+                              date: post.date,
+                              author: post.author,
+                              excerpt: post.excerpt,
+                              content: post.content,
+                              image: post.image || '',
+                              published: post.published,
+                            });
+                          }}
+                          className="px-3 py-1.5 border border-line text-[0.76rem] rounded-[4px] hover:bg-sand"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeletePost(post.id)}
+                          className="px-3 py-1.5 border border-red-200 text-red-700 text-[0.76rem] rounded-[4px] hover:bg-red-50"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           )}
 
           {activeTab === 'site-info' && (

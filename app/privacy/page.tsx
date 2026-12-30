@@ -20,7 +20,7 @@ export default function Privacy() {
         <div className="max-w-[850px] mx-auto px-7 max-md:px-5">
           <h2 className="text-[3.3rem] max-md:text-[2.8rem] max-md:my-3 text-brown">Privacy</h2>
           <p className="mt-3">
-            When you contact The Touch Clinic, we use the details you provide only to reply to your
+            When you contact Touch Clinic, we use the details you provide only to reply to your
             enquiry and provide care. We do not sell your information.
           </p>
           <h2 className="text-[3.3rem] max-md:text-[2.8rem] max-md:my-3 text-brown mt-8">

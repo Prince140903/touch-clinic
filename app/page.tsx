@@ -7,7 +7,7 @@ const categories = [
   [
     'skin',
     'Skin & Aesthetics',
-    'Clinically considered care for skin concerns, facial ageing and renewed confidence.',
+    'Clinically considered care for skin concerns, facial aging and renewed confidence.',
     'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=80',
   ],
   [
@@ -18,8 +18,8 @@ const categories = [
   ],
   [
     'dental',
-    'Cosmetic Dentistry',
-    'Comprehensive dental care that brings health, harmony and confidence.',
+    'Dental Care',
+    'Check-ups, fillings, root canal, braces, implants and children’s dentistry for the whole family.',
     'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=700&q=80',
   ],
   [
@@ -55,8 +55,8 @@ export default function Home() {
                 you <em className="italic text-gold2">deserve.</em>
               </h1>
               <p className="max-w-[550px] font-light text-[#f4eee7] text-base">
-                Specialist-led aesthetic medicine for skin, hair, dental health and women’s wellness
-                — delivered with warmth and precision.
+                Specialist-led skin, hair, dental care and women’s wellness in Vadakkekotta,
+                Thripunithura, Kochi — delivered with warmth and precision.
               </p>
               <div className="flex gap-3 flex-wrap mt-7">
                 <Link
@@ -80,14 +80,14 @@ export default function Home() {
           <div className="max-w-[1240px] mx-auto px-7 max-md:px-5 grid grid-cols-[1.2fr_1fr_1fr] max-[1100px]:grid-cols-1 gap-[42px]">
             <div>
               <span className="text-[0.7rem] tracking-[2px] uppercase font-bold text-gold2">
-                Welcome to The Touch
+                Welcome to Touch Clinic
               </span>
               <h2 className="text-[3rem]">
                 Care that sees the <em className="italic text-gold2">whole you.</em>
               </h2>
             </div>
             <p className="text-[#eadfd3] text-[0.85rem]">
-              A polyclinic where dermatology, hair science, cosmetic dentistry, gynaecology and ENT
+              A clinic where dermatology, hair science, dental care, gynaecology and ENT
               care come together under one roof.
             </p>
             <p className="text-[#eadfd3] text-[0.85rem]">
@@ -199,7 +199,7 @@ export default function Home() {
           <div className="max-w-[1240px] mx-auto px-7 max-md:px-5 grid grid-cols-[1fr_1.2fr] max-md:grid-cols-1 gap-[55px] items-center">
             <div>
               <span className="text-[0.7rem] tracking-[2px] uppercase text-gold font-bold">
-                The Touch standard
+                The Touch Clinic standard
               </span>
               <h2 className="text-[3.3rem] max-md:text-[2.8rem] max-md:my-3 text-brown">
                 Medicine with

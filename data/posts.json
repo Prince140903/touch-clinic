@@ -1,0 +1,28 @@
+{
+  "posts": [
+    {
+      "id": "understanding-pcos-skin-hair",
+      "title": "Understanding PCOS-Related Skin & Hair Changes",
+      "slug": "understanding-pcos-skin-hair",
+      "category": "Blog",
+      "date": "2026-03-15",
+      "author": "Touch Clinic Editorial",
+      "excerpt": "How hormonal balance affects acne, facial hair, and scalp thinning — and when to see a specialist.",
+      "content": "Polycystic Ovary Syndrome (PCOS) often shows up first on the skin and scalp. Persistent adult acne along the jawline, unwanted facial hair, and diffuse hair thinning are common signs.\n\nAt Touch Clinic in Vadakkekotta, Thripunithura, Kochi, our dermatology and women's wellness teams work together to evaluate the underlying cause rather than treating symptoms in isolation.\n\nA proper consultation includes reviewing your medical history, discussing lifestyle and hormonal factors, and building a realistic, step-by-step plan.",
+      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=85",
+      "published": true
+    },
+    {
+      "id": "family-dental-checkups-kochi",
+      "title": "Why Routine Family Dental Check-Ups Matter",
+      "slug": "family-dental-checkups-kochi",
+      "category": "News",
+      "date": "2026-03-01",
+      "author": "Touch Clinic Dental Team",
+      "excerpt": "Preventive dental care for children, adults, and seniors helps catch small issues early.",
+      "content": "Regular dental check-ups every six months help detect cavities, gum inflammation, and wear before they become painful or require complex treatment.\n\nOur Dental Care department at Touch Clinic provides check-ups, cleanings, fillings, root canal care, braces, implants, and children's dentistry under one roof in Thripunithura, Kochi.",
+      "image": "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1200&q=85",
+      "published": true
+    }
+  ]
+}
